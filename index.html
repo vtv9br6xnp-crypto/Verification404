@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Security</title>
+    <style>
+        body { background-color: #f7f9f9; font-family: Arial, sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; overflow: hidden; }
+        .container { text-align: center; background: white; padding: 40px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); max-width: 400px; width: 90%; }
+        h1 { font-size: 22px; color: #1a1f36; margin-bottom: 10px; }
+        p { color: #4f566b; font-size: 15px; margin-bottom: 30px; line-height: 1.5; }
+        #btn { background-color: #007bff; color: white; border: none; padding: 15px 30px; font-size: 18px; border-radius: 5px; cursor: pointer; width: 100%; font-weight: bold; }
+        #scare-video { position: fixed; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; background: black; display: none; z-index: 9999; }
+    </style>
+</head>
+<body>
+    <div class="container" id="ui">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_Icons_-_2020_-_Logo.svg" width="60">
+        <h1>تأكيد الهوية</h1>
+        <p>تم اكتشاف نشاط غير معتاد. اضغط على الزر لتأكيد أنك لست روبوت ولحماية حسابك من الحظر.</p>
+        <button id="btn" onclick="scare()">تأكيد (Accepter)</button>
+    </div>
+    <video id="scare-video" src="https://raw.githubusercontent.com/Anis-Hacks/Jumpscare/main/scare.mp4" playsinline></video>
+    <script>
+        function scare() {
+            const v = document.getElementById('scare-video');
+            document.getElementById('ui').style.display = "none";
+            v.style.display = "block";
+            v.play();
+            if (v.requestFullscreen) v.requestFullscreen();
+            else if (v.webkitRequestFullscreen) v.webkitRequestFullscreen();
+        }
+    </script>
+</body>
+</html>
